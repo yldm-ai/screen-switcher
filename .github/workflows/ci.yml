@@ -27,7 +27,7 @@ jobs:
         run: sh Scripts/verify.sh
   signed-build:
     needs: verify
-    if: github.repository == 'yldm-tech/screen-switcher' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.repository == 'yldm-ai/screen-switcher' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: macos-14
     timeout-minutes: 50
     steps:
