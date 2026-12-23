@@ -27,7 +27,7 @@ For GitHub Pages, set this DNS record at the DNS provider:
 
 | Type | Name | Target |
 | --- | --- | --- |
-| CNAME | screenswitcher | yldm-tech.github.io |
+| CNAME | screenswitcher | yldm-ai.github.io |
 
 Before configuring the Pages custom domain, verify ownership of the domain in the
 organization's Pages settings if required. Do not overwrite an existing DNS record
