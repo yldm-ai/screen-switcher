@@ -17,7 +17,7 @@ No credentials, analytics, external fonts, or backend services are needed.
 
 The Pages workflow uploads `apps/web/dist` and deploys pushes to main.
 Enable Pages with **GitHub Actions** as the build source in repository settings.
-Pull requests run checks but do not deploy.
+Pull requests do not run it.
 
 ## Custom domain
 

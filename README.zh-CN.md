@@ -46,7 +46,7 @@ SIGNING_IDENTITY="YOUR_DEVELOPER_ID_SHA1" sh apps/macos/Tests/check-signing.sh
 
 指定身份后会启用强化运行时和安全时间戳，需要联网；签名失败会中止，不会退回临时签名。不设置 `SIGNING_IDENTITY` 时仍使用临时签名。这不包含公证或 CI 凭据配置。不要提交私钥或签名凭据。参考 [ASC 签名文档](https://docs.asccli.sh/guides/code-signing)。
 
-主仓库的 `macOS validation` 工作流在 `main` 验证通过后构建并公证 Apple Silicon DMG。读取签名 Secrets：`BUILD_CERTIFICATE_BASE64`（加密 P12 的 Base64）、`P12_PASSWORD`、`SIGNING_IDENTITY`（SHA-1 指纹），以及公证 Secrets：`APPLE_API_KEY_BASE64`、`APPLE_API_KEY_ID`、`APPLE_API_ISSUER_ID`。App 和 DMG 均附加公证票据并通过 Gatekeeper 检查，随后上传 `ScreenSwitcher-notarized-dmg` 及 SHA-256 校验文件，保留七天。PR 和 Fork 仅运行普通临时签名检查。即使任务失败也会清理签名材料，产物不包含凭据。
+主仓库的 `macOS validation` 工作流在每次推送到 `main` 时构建并公证 Apple Silicon DMG；它不运行 `Scripts/verify.sh`，推送前请先在本地运行。读取签名 Secrets：`BUILD_CERTIFICATE_BASE64`（加密 P12 的 Base64）、`P12_PASSWORD`、`SIGNING_IDENTITY`（SHA-1 指纹），以及公证 Secrets：`APPLE_API_KEY_BASE64`、`APPLE_API_KEY_ID`、`APPLE_API_ISSUER_ID`。App 和 DMG 均附加公证票据并通过 Gatekeeper 检查，随后上传 `ScreenSwitcher-notarized-dmg` 及 SHA-256 校验文件，保留七天。PR 和 Fork 不运行该工作流。即使任务失败也会清理签名材料，产物不包含凭据。
 
 发布时，将 `apps/macos/Info.plist` 中的 `CFBundleShortVersionString` 改为尚未使用的 `主.次.修订` 版本，推送至 `main` 后手动运行工作流，设置 `publish_release=true`。只有成功公证的 DMG 才会发布，不覆盖已有版本。如果公证等待超时，Apple 可能仍在处理，应先检查公证历史，避免重复提交。P12 必须通过 macOS 的 `security import` 验证，不能仅依赖 OpenSSL；不兼容的 PKCS#12 算法可能产生误导性的“密码错误”提示。
 
